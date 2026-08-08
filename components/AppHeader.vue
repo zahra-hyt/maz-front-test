@@ -30,7 +30,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
   <header class="sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 shadow-[0_2px_14px_rgba(16,42,67,0.04)] backdrop-blur">
     <div class="page-container flex h-[76px] items-center justify-between gap-5 lg:h-[88px]">
       <a
-        href="tel:+980000000000"
+        href="/products#contact"
         class="focus-ring hidden items-center gap-2 rounded-xl bg-brand-500 px-5 py-3 text-sm font-bold text-white transition hover:bg-brand-600 lg:inline-flex"
       >
         <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
@@ -87,7 +87,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
         </button>
 
         <a
-          href="tel:+980000000000"
+          href="/products#contact"
           class="focus-ring inline-flex h-11 w-12 items-center justify-center rounded-xl border border-brand-500 text-brand-500"
           aria-label="تماس تلفنی"
         >

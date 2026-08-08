@@ -1,0 +1,166 @@
+# MAZ Frontend Challenge — Nuxt 3
+
+پیاده‌سازی چالش فنی Frontend با **Nuxt 3 + Vue 3 + Tailwind CSS** و بدون TypeScript. داده‌های محصولات مستقیماً از **Fake Store API** دریافت می‌شوند و رابط کاربری بر اساس ساختار و زبان بصری فایل Figma/PDF ارائه‌شده پیاده‌سازی شده است.
+
+## قابلیت‌های پیاده‌سازی‌شده
+
+- صفحه فهرست محصولات در مسیر `/products`
+- صفحه جزئیات محصول در مسیر `/products/:id`
+- جستجو در `title`، `description` و `category`
+- فیلتر چندانتخابی بر اساس دسته‌بندی
+- مرتب‌سازی بر اساس قیمت، امتیاز و تعداد رأی
+- حذف تکی فیلترها و حذف همه فیلترها
+- نگهداری وضعیت جستجو/فیلتر/مرتب‌سازی در Query String برای لینک قابل اشتراک و Back/Forward صحیح مرورگر
+- وضعیت‌های Loading، Error، Empty Result و Product Not Found
+- منوی موبایل واقعی با باز/بسته شدن، پشتیبانی از Escape و لینک‌های قابل استفاده
+- پنل فیلتر موبایل و چیدمان Responsive برای موبایل، تبلت و دسکتاپ
+- پیش‌نمایش بزرگ تصویر در صفحه جزئیات محصول
+- SSR-friendly data fetching با `useAsyncData`
+- دسترسی‌پذیری پایه: labelها، `aria-*`، focus ring و کنترل کیبورد
+
+## اجرا
+
+### پیش‌نیاز
+
+- Node.js 20 یا بالاتر
+- npm 10 یا بالاتر
+
+### نصب و اجرا
+
+```bash
+npm install
+npm run dev
+```
+
+سپس پروژه به‌صورت پیش‌فرض روی آدرس زیر در دسترس است:
+
+```text
+http://localhost:3000
+```
+
+### Build تولید
+
+```bash
+npm run build
+npm run preview
+```
+
+## تنظیم API
+
+به‌صورت پیش‌فرض از این Base URL استفاده می‌شود:
+
+```text
+https://fakestoreapi.com
+```
+
+در صورت نیاز می‌توان آن را از طریق متغیر محیطی تغییر داد:
+
+```bash
+cp .env.example .env
+```
+
+```env
+NUXT_PUBLIC_API_BASE=https://fakestoreapi.com
+```
+
+## ساختار پروژه
+
+```text
+.
+├── app.vue
+├── assets/
+│   └── css/main.css
+├── components/
+│   ├── ActiveFilters.vue
+│   ├── AppFooter.vue
+│   ├── AppHeader.vue
+│   ├── ProductCard.vue
+│   ├── ProductCardSkeleton.vue
+│   ├── ProductFilters.vue
+│   └── StatusPanel.vue
+├── pages/
+│   ├── index.vue
+│   └── products/
+│       ├── index.vue
+│       └── [id].vue
+├── utils/
+│   └── products.js
+├── error.vue
+├── nuxt.config.js
+├── tailwind.config.js
+└── package.json
+```
+
+## تصمیم‌های فنی
+
+### 1. Fake Store API مرجع محتوای محصول است
+
+متن‌های محصول، قیمت، تصویر، دسته‌بندی و Rating از API گرفته می‌شوند. متن‌های فارسی داخل طرح فقط برای Chrome رابط کاربری (عنوان فیلتر، دکمه‌ها، breadcrumb، footer و غیره) استفاده شده‌اند. به همین دلیل عنوان و توضیحات محصولات عمداً ترجمه یا با داده نمونه Figma جایگزین نشده‌اند.
+
+### 2. قیمت به USD نمایش داده می‌شود
+
+طرح نمونه قیمت را به تومان نشان می‌دهد، اما Fake Store API واحد پول را در داده محصول به‌صورت عددی ارائه می‌کند و معمولاً به‌عنوان USD مصرف می‌شود. برای جلوگیری از جعل یا تبدیل بدون نرخ مشخص، مقدار API با `Intl.NumberFormat` به USD نمایش داده شده است.
+
+### 3. فیلتر دسته‌بندی چندانتخابی است
+
+هر محصول Fake Store فقط یک category دارد، اما UI طرح از checkbox استفاده می‌کند. بنابراین امکان انتخاب همزمان چند دسته پیاده‌سازی شده تا رفتار فیلتر با کنترل‌های طراحی هم‌خوان باشد.
+
+### 4. مرتب‌سازی Client-side انجام می‌شود
+
+Fake Store API برای sortهای موردنیاز طراحی (قیمت، rating و count) API کامل ندارد. چون مجموعه داده کوچک است، فهرست یک‌بار دریافت و مرتب‌سازی روی Client انجام می‌شود. گزینه‌های موجود:
+
+- پیش‌فرض: `id` صعودی
+- قیمت کم به زیاد
+- قیمت زیاد به کم
+- امتیاز زیاد به کم
+- تعداد رأی زیاد به کم
+
+### 5. Query String به‌عنوان state قابل اشتراک استفاده شده است
+
+فیلترها در آدرس ذخیره می‌شوند، برای مثال:
+
+```text
+/products?q=shirt&category=men%27s%20clothing&sort=price-asc
+```
+
+این انتخاب باعث می‌شود Reload، Back/Forward و اشتراک لینک رفتار قابل پیش‌بینی داشته باشند.
+
+### 6. Responsive behavior
+
+- Desktop: فیلتر ثابت در ستون سمت راست و Grid سه‌ستونه محصول
+- Tablet: Grid دو/سه‌ستونه با فیلتر Collapsible
+- Mobile: Grid تک‌ستونه/دوستونه متناسب با عرض، فیلتر Collapsible و منوی موبایل تعاملی
+- صفحه جزئیات در موبایل rowهای مشخصات را به شکل stacked نمایش می‌دهد.
+
+## مدیریت وضعیت‌ها
+
+- **Loading:** Skeleton برای Product List و Product Detail
+- **Error:** پیام خطا + Retry
+- **Empty:** پیام نتیجه خالی + حذف فیلترها
+- **Not Found:** برای ID نامعتبر یا محصول ناموجود، پیام اختصاصی + بازگشت به لیست
+- **Global 404:** فایل `error.vue`
+
+## فرضیات و محدودیت‌ها
+
+- فایل طراحی شامل تصاویر/نمونه‌های تصویری است اما asset مستقل لوگو، فونت و icon set ارائه نشده؛ در نتیجه از inline SVG و فونت سیستم استفاده شده است.
+- pagination اضافه نشده چون Fake Store API در سناریوی اصلی تعداد محصول محدودی برمی‌گرداند و در صورت اضافه‌کردن pagination صرفاً پیچیدگی خارج از scope ایجاد می‌کرد.
+- لینک‌های محتوایی Footer نمونه هستند؛ مسیرهای اصلی ارزیابی یعنی Product List و Product Detail واقعی و کامل‌اند.
+- عملکرد پروژه به دسترس‌پذیری `fakestoreapi.com` وابسته است و برای خطای شبکه state جدا در نظر گرفته شده است.
+
+## Git history
+
+داخل فایل ZIP پوشه `.git` نیز وجود دارد تا روند پیشرفت با commitهای معنادار قابل مشاهده باشد:
+
+```bash
+git log --oneline --decorate
+```
+
+برای انتشار روی GitHub:
+
+```bash
+git remote add origin https://github.com/<USERNAME>/<REPOSITORY>.git
+git branch -M main
+git push -u origin main
+```
+
+> انتشار Public باید از GitHub account صاحب پروژه انجام شود؛ این خروجی local history را آماده نگه می‌دارد تا همان commitها push شوند.

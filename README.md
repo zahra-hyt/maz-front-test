@@ -14,6 +14,8 @@
 - وضعیت‌های Loading، Error، Empty Result و Product Not Found
 - منوی موبایل واقعی با باز/بسته شدن، پشتیبانی از Escape و لینک‌های قابل استفاده
 - پنل فیلتر موبایل و چیدمان Responsive برای موبایل، تبلت و دسکتاپ
+- پنل‌های مرتب‌سازی و دسته‌بندی به‌صورت Accordion واقعی و قابل باز/بسته‌شدن
+- تایپوگرافی RTL با Yekan Bakh و سلسله‌مراتب خواناتر برای heading/body
 - پیش‌نمایش بزرگ تصویر در صفحه جزئیات محصول
 - SSR-friendly data fetching با `useAsyncData`
 - دسترسی‌پذیری پایه: labelها، `aria-*`، focus ring و کنترل کیبورد
@@ -70,6 +72,10 @@ NUXT_PUBLIC_API_BASE=https://fakestoreapi.com
 ├── app.vue
 ├── assets/
 │   └── css/main.css
+├── public/
+│   └── assets/
+│       ├── enamad.png
+│       └── samandehi.png
 ├── components/
 │   ├── ActiveFilters.vue
 │   ├── AppFooter.vue
@@ -125,7 +131,11 @@ Fake Store API برای sortهای موردنیاز طراحی (قیمت، ratin
 
 این انتخاب باعث می‌شود Reload، Back/Forward و اشتراک لینک رفتار قابل پیش‌بینی داشته باشند.
 
-### 6. Responsive behavior
+### 6. Figma fidelity و تایپوگرافی
+
+برای نزدیک‌تر شدن به فایل طراحی، Header با ناوبری مرکزی و CTA تماس در سمت چپ، Sidebar فیلتر در سمت راست، Active Filters در ابتدای ستون محصولات و Footer چهارستونه مطابق composition مرجع بازچینی شده‌اند. فونت اصلی رابط `Yekan Bakh` است و از CDN بارگذاری می‌شود؛ fallbackهای فارسی/سیستمی نیز برای خطای شبکه تعریف شده‌اند.
+
+### 7. Responsive behavior
 
 - Desktop: فیلتر ثابت در ستون سمت راست و Grid سه‌ستونه محصول
 - Tablet: Grid دو/سه‌ستونه با فیلتر Collapsible
@@ -142,7 +152,7 @@ Fake Store API برای sortهای موردنیاز طراحی (قیمت، ratin
 
 ## فرضیات و محدودیت‌ها
 
-- فایل طراحی شامل تصاویر/نمونه‌های تصویری است اما asset مستقل لوگو، فونت و icon set ارائه نشده؛ در نتیجه از inline SVG و فونت سیستم استفاده شده است.
+- دو نشان پایین Footer از فایل طراحی مرجع استخراج و به‌عنوان asset محلی استفاده شده‌اند. Iconها به‌صورت inline SVG هستند. Yekan Bakh از CDN فراخوانی می‌شود و در صورت عدم دسترسی به CDN، fallback سیستم فعال می‌شود.
 - pagination اضافه نشده چون Fake Store API در سناریوی اصلی تعداد محصول محدودی برمی‌گرداند و در صورت اضافه‌کردن pagination صرفاً پیچیدگی خارج از scope ایجاد می‌کرد.
 - لینک‌های محتوایی Footer نمونه هستند؛ مسیرهای اصلی ارزیابی یعنی Product List و Product Detail واقعی و کامل‌اند.
 - عملکرد پروژه به دسترس‌پذیری `fakestoreapi.com` وابسته است و برای خطای شبکه state جدا در نظر گرفته شده است.

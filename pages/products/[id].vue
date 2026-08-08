@@ -50,7 +50,7 @@ useSeoMeta({
 
 <template>
   <div class="page-container py-7 sm:py-9 lg:py-11">
-    <nav class="mb-5 flex flex-wrap items-center gap-2 text-xs font-medium text-ink-500" aria-label="مسیر صفحه">
+    <nav class="mb-5 flex flex-wrap items-center gap-2 text-[13px] font-medium text-ink-500" aria-label="مسیر صفحه">
       <NuxtLink to="/products" class="focus-ring rounded-lg p-1 transition hover:text-brand-500" aria-label="خانه">
         <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
           <path d="m4 10 8-6 8 6v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1v-9Z" />
@@ -95,7 +95,7 @@ useSeoMeta({
 
     <div v-else-if="product" class="space-y-5">
       <section class="surface-card p-4 sm:p-6 lg:p-7">
-        <h1 class="mb-5 text-lg font-black leading-8 sm:text-xl lg:text-2xl" dir="auto">{{ product.title }}</h1>
+        <h1 class="mb-5 text-[20px] font-black leading-9 sm:text-[22px] lg:text-[24px]" dir="auto">{{ product.title }}</h1>
 
         <div class="relative flex h-[300px] items-center justify-center overflow-hidden rounded-[18px] bg-soft p-7 sm:h-[380px] sm:p-10 lg:h-[430px]">
           <img :src="product.image" :alt="product.title" class="h-full w-full object-contain" decoding="async">
@@ -114,32 +114,32 @@ useSeoMeta({
       </section>
 
       <section class="surface-card p-4 sm:p-6 lg:p-7">
-        <h2 class="mb-5 text-lg font-black sm:text-xl">مشخصات فنی</h2>
+        <h2 class="mb-5 text-[20px] font-black sm:text-[22px]">مشخصات فنی</h2>
 
         <dl class="space-y-2.5">
           <div class="grid gap-2 sm:grid-cols-[140px_minmax(0,1fr)]">
-            <dt class="rounded-xl bg-soft px-4 py-4 text-xs font-medium text-ink-500">قیمت</dt>
-            <dd class="rounded-xl bg-soft px-4 py-4 text-sm font-bold text-ink-900" dir="ltr">{{ formatPrice(product.price) }}</dd>
+            <dt class="rounded-xl bg-soft px-4 py-4 text-[14px] font-medium text-ink-500">قیمت</dt>
+            <dd class="rounded-xl bg-soft px-4 py-4 text-[15px] font-bold text-ink-900" dir="ltr">{{ formatPrice(product.price) }}</dd>
           </div>
 
           <div class="grid gap-2 sm:grid-cols-[140px_minmax(0,1fr)]">
-            <dt class="rounded-xl bg-soft px-4 py-4 text-xs font-medium text-ink-500">توضیحات</dt>
-            <dd class="rounded-xl bg-soft px-4 py-4 text-sm leading-7 text-ink-900" dir="auto">{{ product.description }}</dd>
+            <dt class="rounded-xl bg-soft px-4 py-4 text-[14px] font-medium text-ink-500">توضیحات</dt>
+            <dd class="rounded-xl bg-soft px-4 py-4 text-[15px] leading-8 text-ink-900" dir="auto">{{ product.description }}</dd>
           </div>
 
           <div class="grid gap-2 sm:grid-cols-[140px_minmax(0,1fr)]">
-            <dt class="rounded-xl bg-soft px-4 py-4 text-xs font-medium text-ink-500">دسته‌بندی</dt>
-            <dd class="rounded-xl bg-soft px-4 py-4 text-sm font-semibold text-ink-900" dir="auto">{{ humanizeCategory(product.category) }}</dd>
+            <dt class="rounded-xl bg-soft px-4 py-4 text-[14px] font-medium text-ink-500">دسته‌بندی</dt>
+            <dd class="rounded-xl bg-soft px-4 py-4 text-[15px] font-semibold text-ink-900" dir="auto">{{ humanizeCategory(product.category) }}</dd>
           </div>
 
           <div class="grid gap-2 sm:grid-cols-[140px_minmax(0,1fr)]">
-            <dt class="rounded-xl bg-soft px-4 py-4 text-xs font-medium text-ink-500">امتیاز</dt>
-            <dd class="rounded-xl bg-soft px-4 py-4 text-sm font-semibold text-ink-900" dir="ltr">{{ product.rating.rate.toFixed(1) }} / 5</dd>
+            <dt class="rounded-xl bg-soft px-4 py-4 text-[14px] font-medium text-ink-500">امتیاز</dt>
+            <dd class="rounded-xl bg-soft px-4 py-4 text-[15px] font-semibold text-ink-900" dir="ltr">{{ product.rating.rate.toFixed(1) }} / 5</dd>
           </div>
 
           <div class="grid gap-2 sm:grid-cols-[140px_minmax(0,1fr)]">
-            <dt class="rounded-xl bg-soft px-4 py-4 text-xs font-medium text-ink-500">تعداد رأی</dt>
-            <dd class="rounded-xl bg-soft px-4 py-4 text-sm font-semibold text-ink-900" dir="ltr">{{ product.rating.count }}</dd>
+            <dt class="rounded-xl bg-soft px-4 py-4 text-[14px] font-medium text-ink-500">تعداد رأی</dt>
+            <dd class="rounded-xl bg-soft px-4 py-4 text-[15px] font-semibold text-ink-900" dir="ltr">{{ product.rating.count }}</dd>
           </div>
         </dl>
       </section>

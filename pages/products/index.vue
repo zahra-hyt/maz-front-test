@@ -104,15 +104,15 @@ useSeoMeta({
 </script>
 
 <template>
-  <div class="page-container py-7 sm:py-9 lg:py-11">
+  <div class="page-container py-7 sm:py-9 lg:py-10">
     <div class="mb-5 flex items-center justify-between gap-4 xl:hidden">
       <div>
-        <h1 class="text-xl font-black sm:text-2xl">فهرست محصولات</h1>
-        <p class="mt-1 text-xs text-ink-500">{{ filteredProducts.length }} نتیجه</p>
+        <h1 class="text-[22px] font-black leading-9 sm:text-[24px]">فهرست محصولات</h1>
+        <p class="mt-1 text-[13px] text-ink-500">{{ filteredProducts.length }} نتیجه</p>
       </div>
       <button
         type="button"
-        class="focus-ring inline-flex h-11 items-center gap-2 rounded-xl bg-white px-4 text-sm font-bold text-brand-500 shadow-card"
+        class="focus-ring inline-flex h-11 items-center gap-2 rounded-[11px] bg-white px-4 text-[14px] font-bold text-brand-500 shadow-card"
         :aria-expanded="isMobileFiltersOpen"
         @click="isMobileFiltersOpen = !isMobileFiltersOpen"
       >
@@ -148,8 +148,24 @@ useSeoMeta({
       </div>
     </Transition>
 
-    <div class="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_280px] xl:gap-6">
-      <section class="min-w-0">
+    <div class="grid items-start gap-5 xl:grid-cols-[280px_minmax(0,1fr)] xl:gap-6" dir="rtl">
+      <aside class="sticky top-[112px] hidden xl:block" dir="rtl">
+        <ProductFilters
+          id-prefix="desktop"
+          :search="searchInput"
+          :categories="selectedCategories"
+          :sort="selectedSort"
+          :available-categories="categories"
+          :total="filteredProducts.length"
+          @update:search="searchInput = $event"
+          @update:categories="updateCategories"
+          @update:sort="updateSort"
+          @submit-search="applySearchNow"
+          @clear="clearAllFilters"
+        />
+      </aside>
+
+      <section class="min-w-0" dir="rtl">
         <ActiveFilters
           class="mb-5"
           :search="querySearch"
@@ -187,22 +203,6 @@ useSeoMeta({
           <ProductCard v-for="product in filteredProducts" :key="product.id" :product="product" />
         </div>
       </section>
-
-      <div class="sticky top-[112px] hidden xl:block">
-        <ProductFilters
-          id-prefix="desktop"
-          :search="searchInput"
-          :categories="selectedCategories"
-          :sort="selectedSort"
-          :available-categories="categories"
-          :total="filteredProducts.length"
-          @update:search="searchInput = $event"
-          @update:categories="updateCategories"
-          @update:sort="updateSort"
-          @submit-search="applySearchNow"
-          @clear="clearAllFilters"
-        />
-      </div>
     </div>
   </div>
 </template>

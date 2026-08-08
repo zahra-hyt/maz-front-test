@@ -23,6 +23,7 @@ const sortLabels = {
         v-if="search || categories.length || sort !== 'default'"
         type="button"
         class="focus-ring rounded-lg px-2 py-1 text-[12px] font-bold text-brand-500 hover:bg-brand-50"
+        aria-label="پاک کردن همه فیلترهای اعمال‌شده"
         @click="emit('clear')"
       >
         پاک کردن همه
@@ -36,6 +37,7 @@ const sortLabels = {
         v-if="search"
         type="button"
         class="focus-ring inline-flex max-w-full items-center gap-2 rounded-full bg-brand-50 px-3 py-2 text-[12px] font-semibold text-ink-700"
+        :aria-label="`حذف فیلتر جستجو: ${search}`"
         @click="emit('remove-search')"
       >
         <span class="truncate" dir="auto">{{ search }}</span>
@@ -47,6 +49,7 @@ const sortLabels = {
         :key="category"
         type="button"
         class="focus-ring inline-flex max-w-full items-center gap-2 rounded-full bg-brand-50 px-3 py-2 text-[12px] font-semibold text-ink-700"
+        :aria-label="`حذف فیلتر دسته‌بندی: ${category}`"
         @click="emit('remove-category', category)"
       >
         <span class="truncate" dir="auto">{{ category }}</span>
@@ -57,6 +60,7 @@ const sortLabels = {
         v-if="sort !== 'default'"
         type="button"
         class="focus-ring inline-flex items-center gap-2 rounded-full bg-brand-50 px-3 py-2 text-[12px] font-semibold text-ink-700"
+        :aria-label="`حذف مرتب‌سازی: ${sortLabels[sort]}`"
         @click="emit('remove-sort')"
       >
         <span>{{ sortLabels[sort] }}</span>

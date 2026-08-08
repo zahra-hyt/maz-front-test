@@ -32,10 +32,10 @@ const toggleCategory = (category) => {
 <template>
   <aside class="space-y-3" aria-label="فیلترهای محصولات">
     <section class="surface-card p-4 sm:p-[18px]">
-      <form @submit.prevent="emit('submit-search')">
+      <form role="search" :aria-labelledby="`${idPrefix}-search-heading`" @submit.prevent="emit('submit-search')">
         <div class="mb-3 flex items-center justify-between gap-3">
-          <h2 class="ui-heading">فیلتر و جستجو</h2>
-          <span class="rounded-full bg-soft px-2.5 py-1 text-[12px] font-semibold text-ink-500">{{ total }} محصول</span>
+          <h2 :id="`${idPrefix}-search-heading`" class="ui-heading">فیلتر و جستجو</h2>
+          <span class="rounded-full bg-soft px-2.5 py-1 text-[12px] font-semibold text-ink-500" aria-live="polite">{{ total }} محصول</span>
         </div>
 
         <label :for="`${idPrefix}-product-search`" class="sr-only">جستجوی محصول</label>
@@ -58,7 +58,7 @@ const toggleCategory = (category) => {
             v-if="search"
             type="button"
             class="focus-ring absolute left-2 top-1/2 inline-flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-lg text-ink-500 hover:bg-slate-100"
-            aria-label="پاک کردن جستجو"
+            :aria-label="`پاک کردن عبارت جستجو: ${search}`"
             @click="emit('update:search', '')"
           >
             <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17" /></svg>
@@ -71,6 +71,7 @@ const toggleCategory = (category) => {
 
     <section class="surface-card overflow-hidden">
       <button
+        :id="`${idPrefix}-sort-toggle`"
         type="button"
         class="focus-ring flex min-h-[52px] w-full items-center justify-between gap-3 px-4 text-right"
         :aria-expanded="isSortOpen"
@@ -99,7 +100,13 @@ const toggleCategory = (category) => {
         leave-from-class="translate-y-0 opacity-100"
         leave-to-class="-translate-y-1 opacity-0"
       >
-        <div v-show="isSortOpen" :id="`${idPrefix}-sort-panel`" class="border-t border-slate-100 px-4 pb-4 pt-3">
+        <div
+          v-show="isSortOpen"
+          :id="`${idPrefix}-sort-panel`"
+          role="region"
+          :aria-labelledby="`${idPrefix}-sort-toggle`"
+          class="border-t border-slate-100 px-4 pb-4 pt-3"
+        >
           <fieldset>
             <legend class="sr-only">گزینه‌های مرتب‌سازی</legend>
             <div class="space-y-3">
@@ -109,6 +116,7 @@ const toggleCategory = (category) => {
                   type="radio"
                   :name="`${idPrefix}-sort`"
                   :value="option.value"
+                 :aria-label="option.label"
                   class="h-4 w-4 shrink-0 accent-brand-500"
                   @change="emit('update:sort', option.value)"
                 >
@@ -122,6 +130,7 @@ const toggleCategory = (category) => {
 
     <section class="surface-card overflow-hidden">
       <button
+        :id="`${idPrefix}-category-toggle`"
         type="button"
         class="focus-ring flex min-h-[52px] w-full items-center justify-between gap-3 px-4 text-right"
         :aria-expanded="isCategoryOpen"
@@ -150,7 +159,13 @@ const toggleCategory = (category) => {
         leave-from-class="translate-y-0 opacity-100"
         leave-to-class="-translate-y-1 opacity-0"
       >
-        <div v-show="isCategoryOpen" :id="`${idPrefix}-category-panel`" class="border-t border-slate-100 px-4 pb-4 pt-3">
+        <div
+          v-show="isCategoryOpen"
+          :id="`${idPrefix}-category-panel`"
+          role="region"
+          :aria-labelledby="`${idPrefix}-category-toggle`"
+          class="border-t border-slate-100 px-4 pb-4 pt-3"
+        >
           <fieldset>
             <legend class="sr-only">دسته‌بندی محصولات</legend>
             <div class="space-y-3">
@@ -159,6 +174,7 @@ const toggleCategory = (category) => {
                 <input
                   :checked="categories.includes(category)"
                   type="checkbox"
+                 :aria-label="`دسته‌بندی ${category}`"
                   class="h-4 w-4 shrink-0 rounded accent-brand-500"
                   @change="toggleCategory(category)"
                 >

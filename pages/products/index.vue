@@ -6,6 +6,7 @@ const router = useRouter()
 const config = useRuntimeConfig()
 
 const apiBase = computed(() => String(config.public.apiBase || '').replace(/\/$/, ''))
+const siteUrl = computed(() => String(config.public.siteUrl || '').replace(/\/$/, ''))
 
 const { data: products, status, error, refresh } = await useAsyncData(
   'fake-store-products',
@@ -97,23 +98,42 @@ const isLoading = computed(() => status.value === 'pending')
 const hasError = computed(() => status.value === 'error' || Boolean(error.value))
 const hasActiveFilters = computed(() => Boolean(querySearch.value || selectedCategories.value.length || selectedSort.value !== 'default'))
 
+const seoTitle = 'فهرست محصولات | Front Test'
+const seoDescription = 'فهرست محصولات Fake Store API با امکان جستجو، فیلتر دسته‌بندی و مرتب‌سازی.'
+
 useSeoMeta({
-  title: 'فهرست محصولات | Front Test',
-  description: 'جستجو، فیلتر و مرتب‌سازی محصولات Fake Store API.'
+  title: seoTitle,
+  description: seoDescription,
+  ogTitle: seoTitle,
+  ogDescription: seoDescription,
+  ogType: 'website',
+  ogUrl: () => siteUrl.value ? `${siteUrl.value}/products` : undefined,
+  twitterCard: 'summary',
+  robots: 'index, follow'
 })
+
+useHead(() => ({
+  link: siteUrl.value
+    ? [{ rel: 'canonical', href: `${siteUrl.value}/products` }]
+    : []
+}))
 </script>
 
 <template>
   <div class="page-container py-7 sm:py-9 lg:py-10">
+    <h1 class="sr-only">فهرست محصولات</h1>
+
     <div class="mb-5 flex items-center justify-between gap-4 xl:hidden">
       <div>
-        <h1 class="text-[22px] font-black leading-9 sm:text-[24px]">فهرست محصولات</h1>
-        <p class="mt-1 text-[13px] text-ink-500">{{ filteredProducts.length }} نتیجه</p>
+        <p class="text-[22px] font-black leading-9 sm:text-[24px]" aria-hidden="true">فهرست محصولات</p>
+        <p class="mt-1 text-[13px] text-ink-500" role="status" aria-live="polite">{{ filteredProducts.length }} نتیجه</p>
       </div>
       <button
         type="button"
         class="focus-ring inline-flex h-11 items-center gap-2 rounded-[11px] bg-white px-4 text-[14px] font-bold text-brand-500 shadow-card"
         :aria-expanded="isMobileFiltersOpen"
+        aria-controls="mobile-filters-panel"
+        :aria-label="isMobileFiltersOpen ? 'بستن فیلتر و مرتب‌سازی' : 'باز کردن فیلتر و مرتب‌سازی'"
         @click="isMobileFiltersOpen = !isMobileFiltersOpen"
       >
         <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
@@ -131,7 +151,7 @@ useSeoMeta({
       leave-from-class="translate-y-0 opacity-100"
       leave-to-class="-translate-y-2 opacity-0"
     >
-      <div v-if="isMobileFiltersOpen" class="mb-5 xl:hidden">
+      <div v-if="isMobileFiltersOpen" id="mobile-filters-panel" class="mb-5 xl:hidden">
         <ProductFilters
           id-prefix="mobile"
           :search="searchInput"
@@ -177,7 +197,8 @@ useSeoMeta({
           @clear="clearAllFilters"
         />
 
-        <div v-if="isLoading" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" aria-label="در حال بارگذاری محصولات">
+        <div v-if="isLoading" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" role="status" aria-live="polite" aria-busy="true">
+          <span class="sr-only">در حال بارگذاری محصولات</span>
           <ProductCardSkeleton v-for="index in 9" :key="index" />
         </div>
 

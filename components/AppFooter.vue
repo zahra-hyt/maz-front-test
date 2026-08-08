@@ -27,19 +27,19 @@
         <section id="site-guide" dir="rtl">
           <h2 class="mb-5 text-[17px] font-bold leading-7">راهنمای سایت</h2>
           <ul class="space-y-3 text-[14px] leading-7 text-ink-700">
-            <li><a class="transition hover:text-brand-500" href="#">قوانین و مقررات</a></li>
-            <li><a id="consultation" class="transition hover:text-brand-500" href="mailto:info@example.com">دریافت مشاوره</a></li>
-            <li><a class="transition hover:text-brand-500" href="mailto:feedback@example.com">انتقادات و پیشنهادات</a></li>
+            <li><a class="focus-ring rounded transition hover:text-brand-500" href="#">قوانین و مقررات</a></li>
+            <li><a id="consultation" class="focus-ring rounded transition hover:text-brand-500" href="mailto:info@example.com">دریافت مشاوره</a></li>
+            <li><a class="focus-ring rounded transition hover:text-brand-500" href="mailto:feedback@example.com">انتقادات و پیشنهادات</a></li>
           </ul>
         </section>
 
         <section dir="rtl">
           <h2 class="mb-5 text-[17px] font-bold leading-7">دسترسی سریع</h2>
           <ul class="space-y-3 text-[14px] leading-7 text-ink-700">
-            <li><a class="font-medium text-brand-500 transition hover:text-brand-600" href="#">درباره ما</a></li>
-            <li><a class="transition hover:text-brand-500" href="#">بلاگ</a></li>
-            <li><a class="transition hover:text-brand-500" href="#contact">تماس با ما</a></li>
-            <li><a class="transition hover:text-brand-500" href="#">خدمات پس از فروش</a></li>
+            <li><a class="focus-ring rounded font-medium text-brand-500 transition hover:text-brand-600" href="#">درباره ما</a></li>
+            <li><a class="focus-ring rounded transition hover:text-brand-500" href="#">بلاگ</a></li>
+            <li><a class="focus-ring rounded transition hover:text-brand-500" href="#contact">تماس با ما</a></li>
+            <li><a class="focus-ring rounded transition hover:text-brand-500" href="#">خدمات پس از فروش</a></li>
           </ul>
         </section>
 
@@ -53,10 +53,10 @@
       <div class="page-container grid items-center gap-5 py-7 text-center lg:grid-cols-[auto_1fr_auto] lg:text-right" dir="ltr">
         <div class="flex items-center justify-center gap-3 lg:justify-start" aria-label="نمادهای اعتماد">
           <span class="flex h-[58px] w-[58px] items-center justify-center rounded-[8px] bg-white p-1.5 shadow-sm">
-            <img src="/assets/enamad.png" alt="نماد اعتماد" class="max-h-full max-w-full object-contain">
+            <img src="/assets/enamad.png" alt="نماد اعتماد" width="46" height="46" class="max-h-full max-w-full object-contain" loading="lazy" decoding="async">
           </span>
           <span class="flex h-[58px] w-[58px] items-center justify-center rounded-[8px] bg-white p-1.5 shadow-sm">
-            <img src="/assets/samandehi.png" alt="نشان ساماندهی" class="max-h-full max-w-full object-contain">
+            <img src="/assets/samandehi.png" alt="نشان ساماندهی" width="46" height="46" class="max-h-full max-w-full object-contain" loading="lazy" decoding="async">
           </span>
         </div>
 

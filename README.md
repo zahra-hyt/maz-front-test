@@ -1,6 +1,6 @@
 # MAZ Frontend Challenge — Nuxt 3
 
-پیاده‌سازی چالش فنی Frontend با **Nuxt 3 + Vue 3 + Tailwind CSS** و بدون TypeScript. داده‌های محصولات مستقیماً از **Fake Store API** دریافت می‌شوند و رابط کاربری بر اساس ساختار و زبان بصری فایل Figma/PDF ارائه‌شده پیاده‌سازی شده است.
+پیاده‌سازی چالش فنی Frontend با **Nuxt 3 + Vue 3 + Tailwind CSS** و بدون TypeScript. داده‌های محصولات مستقیماً از **Fake Store API** دریافت می‌شوند و رابط کاربری بر اساس ساختار و زبان بصری فایل Figma ارائه‌شده پیاده‌سازی شده است.
 
 ## قابلیت‌های پیاده‌سازی‌شده
 
@@ -17,8 +17,11 @@
 - پنل‌های مرتب‌سازی و دسته‌بندی به‌صورت Accordion واقعی و قابل باز/بسته‌شدن
 - تایپوگرافی RTL با Yekan Bakh و سلسله‌مراتب خواناتر برای heading/body
 - پیش‌نمایش بزرگ تصویر در صفحه جزئیات محصول
+- SEO داینامیک برای لیست و جزئیات: title/description، Open Graph، Twitter Card و canonical اختیاری
+- بهینه‌سازی بارگذاری تصویر: lazy loading برای کارت‌ها/assetهای پایین صفحه و high priority برای تصویر اصلی جزئیات
+- 404 واقعی Nuxt برای شناسه محصول نامعتبر یا محصول ناموجود
 - SSR-friendly data fetching با `useAsyncData`
-- دسترسی‌پذیری پایه: labelها، `aria-*`، focus ring و کنترل کیبورد
+- دسترسی‌پذیری تکمیل‌شده: Skip Link، labelها، `aria-*`، focus management، focus ring، کنترل کیبورد و دیالوگ تصویر قابل استفاده با Escape/Tab
 
 ## اجرا
 
@@ -63,6 +66,7 @@ cp .env.example .env
 
 ```env
 NUXT_PUBLIC_API_BASE=https://fakestoreapi.com
+NUXT_PUBLIC_SITE_URL=https://your-domain.example
 ```
 
 ## ساختار پروژه
@@ -82,6 +86,7 @@ NUXT_PUBLIC_API_BASE=https://fakestoreapi.com
 │   ├── AppHeader.vue
 │   ├── ProductCard.vue
 │   ├── ProductCardSkeleton.vue
+│   ├── ProductDetailSkeleton.vue
 │   ├── ProductFilters.vue
 │   └── StatusPanel.vue
 ├── pages/
@@ -142,13 +147,17 @@ Fake Store API برای sortهای موردنیاز طراحی (قیمت، ratin
 - Mobile: Grid تک‌ستونه/دوستونه متناسب با عرض، فیلتر Collapsible و منوی موبایل تعاملی
 - صفحه جزئیات در موبایل rowهای مشخصات را به شکل stacked نمایش می‌دهد.
 
+### 8. SEO و canonical
+
+متادیتای صفحات با `useSeoMeta` به‌صورت داینامیک تنظیم می‌شود. اگر `NUXT_PUBLIC_SITE_URL` در محیط production مقداردهی شود، canonical URL نیز برای Product List و Product Detail تولید می‌شود. در محیط local این مقدار خالی می‌ماند تا canonical اشتباه برای localhost منتشر نشود.
+
 ## مدیریت وضعیت‌ها
 
 - **Loading:** Skeleton برای Product List و Product Detail
 - **Error:** پیام خطا + Retry
 - **Empty:** پیام نتیجه خالی + حذف فیلترها
-- **Not Found:** برای ID نامعتبر یا محصول ناموجود، پیام اختصاصی + بازگشت به لیست
-- **Global 404:** فایل `error.vue`
+- **Not Found:** برای ID نامعتبر یا محصول ناموجود، `createError({ statusCode: 404 })` و صفحه خطای واقعی Nuxt
+- **Global 404:** فایل `error.vue` با `noindex` برای موتورهای جستجو
 
 ## فرضیات و محدودیت‌ها
 

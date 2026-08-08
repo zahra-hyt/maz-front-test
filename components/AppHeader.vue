@@ -1,6 +1,7 @@
 <script setup>
 const route = useRoute()
 const isMenuOpen = ref(false)
+const mobileMenuButton = ref(null)
 
 const navItems = [
   { label: 'لیست محصولات', to: '/products', icon: 'grid' },
@@ -9,8 +10,20 @@ const navItems = [
   { label: 'تماس با ما', to: '/products#contact', icon: 'phone', accent: true }
 ]
 
-const closeMenu = () => {
+const closeMenu = (restoreFocus = false) => {
   isMenuOpen.value = false
+  if (restoreFocus) nextTick(() => mobileMenuButton.value?.focus())
+}
+
+const toggleMenu = async () => {
+  if (isMenuOpen.value) {
+    closeMenu()
+    return
+  }
+
+  isMenuOpen.value = true
+  await nextTick()
+  document.querySelector('#mobile-menu a')?.focus()
 }
 
 watch(
@@ -19,7 +32,7 @@ watch(
 )
 
 const onKeydown = (event) => {
-  if (event.key === 'Escape') closeMenu()
+  if (event.key === 'Escape' && isMenuOpen.value) closeMenu(true)
 }
 
 onMounted(() => window.addEventListener('keydown', onKeydown))
@@ -46,6 +59,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
             v-for="item in navItems"
             :key="item.label"
             :to="item.to"
+            :aria-current="route.path === '/products' && item.to === '/products' ? 'page' : undefined"
             class="group relative inline-flex h-12 items-center gap-2 whitespace-nowrap text-[14px] font-medium transition"
             :class="item.accent ? 'text-brand-500' : 'text-ink-900 hover:text-brand-500'"
           >
@@ -80,12 +94,13 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
 
       <div class="flex h-[72px] items-center justify-between lg:hidden">
         <button
+          ref="mobileMenuButton"
           type="button"
           class="focus-ring inline-flex h-11 w-12 items-center justify-center rounded-[11px] border border-brand-500 bg-white text-brand-500"
           :aria-expanded="isMenuOpen"
           aria-controls="mobile-menu"
-          aria-label="باز کردن منوی موبایل"
-          @click="isMenuOpen = !isMenuOpen"
+          :aria-label="isMenuOpen ? 'بستن منوی موبایل' : 'باز کردن منوی موبایل'"
+          @click="toggleMenu"
         >
           <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
             <path v-if="!isMenuOpen" d="M4 7h16M4 12h16M4 17h16" />
@@ -119,6 +134,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
             v-for="item in navItems"
             :key="item.label"
             :to="item.to"
+            :aria-current="route.path === '/products' && item.to === '/products' ? 'page' : undefined"
             class="focus-ring rounded-xl px-4 py-3 text-[14px] font-semibold text-ink-900 transition hover:bg-brand-50 hover:text-brand-500"
             :class="item.accent ? 'text-brand-500' : ''"
           >
